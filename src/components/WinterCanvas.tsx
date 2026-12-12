@@ -12,53 +12,36 @@ interface WinterCanvasProps {
 }
 
 
-/**
- * Full-viewport Canvas 2D renderer driving smooth antialiased ASCII tree lights and snow.
- */
-export function WinterCanvas({
-  scene,
-  dpr,
-  isPlaying,
-  onCanvasReady,
-}: WinterCanvasProps) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const rendererRef = useRef<SceneCanvasRenderer | null>(null);
-  const elapsedRef = useRef<number>(0);
+/** Full-viewport Canvas 2D renderer driving smooth antialiased ASCII tree lights and snow. */
+export function WinterCanvas ( { scene, dpr, isPlaying, onCanvasReady } : WinterCanvasProps ) {
+  const canvasRef = useRef< HTMLCanvasElement | null >( null );
+  const rendererRef = useRef< SceneCanvasRenderer | null >( null );
+  const elapsedRef = useRef< number >( 0 );
 
-  useEffect(() => {
-    onCanvasReady(canvasRef.current);
-    return () => onCanvasReady(null);
-  }, [onCanvasReady]);
+  useEffect( () => {
+    onCanvasReady( canvasRef.current );
+    return () => onCanvasReady( null );
+  }, [ onCanvasReady ] );
 
-  useEffect(() => {
+  useEffect( () => {
     let cancelled = false;
-    if (!rendererRef.current) {
-      rendererRef.current = new SceneCanvasRenderer();
-    }
+
+    if ( ! rendererRef.current ) rendererRef.current = new SceneCanvasRenderer();
 
     const drawStaticAndInitial = () => {
-      if (cancelled || !rendererRef.current) return;
-      rendererRef.current.prepare(scene, dpr);
-      if (canvasRef.current) {
-        rendererRef.current.renderFrame(
-          canvasRef.current,
-          scene,
-          elapsedRef.current,
-          scene.snowflakes
-        );
-      }
+      if ( cancelled || ! rendererRef.current ) return;
+
+      rendererRef.current.prepare( scene, dpr );
+      if ( canvasRef.current ) rendererRef.current.renderFrame(
+        canvasRef.current, scene, elapsedRef.current, scene.snowflakes
+      );
     };
 
     drawStaticAndInitial();
+    if ( typeof document !== 'undefined' && document.fonts?.ready ) document.fonts.ready.then( drawStaticAndInitial );
 
-    if (typeof document !== 'undefined' && document.fonts?.ready) {
-      document.fonts.ready.then(drawStaticAndInitial);
-    }
-
-    return () => {
-      cancelled = true;
-    };
-  }, [scene, dpr]);
+    return () => { cancelled = true };
+  }, [ scene, dpr ] );
 
   useEffect(() => {
     if (!isPlaying) return;
