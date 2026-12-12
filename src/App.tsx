@@ -14,6 +14,7 @@ function prefersReducedMotion () : boolean {
 }
 
 
+/** Main application component. */
 export default function App () {
   const [ seed, setSeed ] = useState< string >( getInitialSeed );
   const [ isPlaying, setIsPlaying ] = useState< boolean >( () => ! prefersReducedMotion() );
@@ -45,6 +46,23 @@ export default function App () {
 
 
   return (
-    <></>
+    <main className= 'relative w-screen h-dvh overflow-hidden bg-[#050a14]'>
+      <WinterCanvas
+        scene= { scene }
+        dpr= { viewport.dpr }
+        isPlaying= { isPlaying }
+        onCanvasReady= { handleCanvasReady }
+      />
+
+      <SceneControls
+        seed= { seed }
+        isPlaying= { isPlaying }
+        onApplySeed= { handleApplySeed }
+        onRandomizeSeed= { handleRandomizeSeed }
+        onTogglePlay= { handleTogglePlay }
+        onDownloadPng= { handleDownloadPng }
+        onDownloadTxt= { handleDownloadTxt }
+      />
+    </main>
   );
 }
