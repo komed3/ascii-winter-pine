@@ -17,3 +17,17 @@ export function generateRandomSeed () : string {
   for ( let i = 0; i < 8; i++ ) res += SEED_ALPHABET[ Math.floor( Math.random() * len ) ];
   return res;
 }
+
+
+/** Computes a deterministic 32-bit FNV-1a hash from an arbitrary seed string. */
+export function hashSeed ( seed: string ) : number {
+  const normalized = seed.trim() || 'WINTER';
+  let hash = 2166136261;
+
+  for ( let i = 0; i < normalized.length; i++ ) {
+    hash ^= normalized.charCodeAt( i );
+    hash = Math.imul( hash, 16777619 );
+  }
+
+  return hash >>> 0;
+}
