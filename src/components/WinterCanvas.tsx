@@ -43,50 +43,38 @@ export function WinterCanvas ( { scene, dpr, isPlaying, onCanvasReady } : Winter
     return () => { cancelled = true };
   }, [ scene, dpr ] );
 
-  useEffect(() => {
-    if (!isPlaying) return;
+  useEffect( () => {
+    if ( ! isPlaying ) return;
 
-    let rafId = 0;
-    let lastTime = performance.now();
+    let rafId = 0, lastTime = performance.now();
 
-    const tick = (now: number) => {
-      const deltaSec = (now - lastTime) / 1000;
+    const tick = ( now: number ) => {
+      const deltaSec = ( now - lastTime ) / 1000;
       lastTime = now;
-      elapsedRef.current += Math.min(0.1, deltaSec);
+      elapsedRef.current += Math.min( 0.1, deltaSec );
 
-      stepSnowflakes(
-        scene.snowflakes,
-        scene.metrics.width,
-        scene.metrics.height,
-        deltaSec,
-        elapsedRef.current
+      stepSnowflakes( scene.snowflakes, scene.metrics.width, scene.metrics.height, deltaSec, elapsedRef.current );
+      if ( canvasRef.current && rendererRef.current ) rendererRef.current.renderFrame(
+        canvasRef.current, scene, elapsedRef.current, scene.snowflakes
       );
 
-      if (canvasRef.current && rendererRef.current) {
-        rendererRef.current.renderFrame(
-          canvasRef.current,
-          scene,
-          elapsedRef.current,
-          scene.snowflakes
-        );
-      }
-
-      rafId = requestAnimationFrame(tick);
+      rafId = requestAnimationFrame( tick );
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [scene, isPlaying]);
+    rafId = requestAnimationFrame( tick );
+    return () => cancelAnimationFrame( rafId );
+  }, [ scene, isPlaying ] );
+
 
   return (
     <canvas
-      ref={canvasRef}
-      style={{
-        width: `${scene.metrics.width}px`,
-        height: `${scene.metrics.height}px`,
-      }}
-      className="block w-full h-full"
-      aria-label={`Procedural ASCII Christmas tree in winter landscape, seed ${scene.seed}`}
+      ref= { canvasRef }
+      aria-label= { `Procedural ASCII Christmas tree in winter landscape, seed ${ scene.seed }` }
+      className= 'block w-full h-full'
+      style= { {
+        width: `${ scene.metrics.width }px`,
+        height: `${ scene.metrics.height }px`
+      } }
     />
   );
 }
