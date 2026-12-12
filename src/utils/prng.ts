@@ -43,6 +43,17 @@ export function hashSeed ( seed: string ) : number {
 }
 
 
+/** Returns the initial seed from the URL query parameter or generates a new one. */
+export function getInitialSeed () : string {
+  if ( typeof window !== 'undefined' ) {
+    const paramSeed = new URLSearchParams( window.location.search ).get( 'seed' )?.trim();
+    if ( paramSeed ) return paramSeed;
+  }
+
+  return generateRandomSeed();
+}
+
+
 /** Creates a deterministic Mulberry32 PRNG instance for a seed string. */
 export function createPrng ( seed: string ) : Prng {
   let state = hashSeed( seed ) || 1;
