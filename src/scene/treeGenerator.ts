@@ -208,4 +208,38 @@ export function generateTree ( metrics: GridMetrics, prng: Prng ) : TreeGenerati
 
     setCell( grid, r, centerCol + dc, { char, color, alpha: 0.95, bold: ! isEdge && prng.chance( 0.4 ), kind: 'trunk' } );
   }
+
+  // 6. Programmatic Gift Boxes nestled at the base
+  const giftCount = prng.int( 2, 4 ), giftColors = [ '#dc2626', '#d97706', '#0284c7', '#059669' ];
+
+  for ( let g = 0; g < giftCount; g++ ) {
+    const side = g % 2 === 0 ? -1 : 1, dist = trunkHalfWidth + 2 + Math.floor( g / 2 ) * 5 + prng.int( 0, 2 );
+    const giftWidth = prng.int( 3, 5 ), giftHeight = prng.int( 2, 2 );
+    const startCol = centerCol + side * dist - ( side < 0 ? giftWidth : 0 );
+    const wrapColor = giftColors[ ( g + prng.int( 0, 3 ) ) % giftColors.length ];
+    const ribbonColor = '#fde047';
+
+    if ( startCol < 2 || startCol + giftWidth >= cols - 2 ) continue;
+
+    for ( let gr = 0; gr < giftHeight; gr++ ) {
+      const row = trunkBottomRow - gr;
+
+      for ( let gc = 0; gc < giftWidth; gc++ ) {
+        const col = startCol + gc;
+        const isBorder = gc === 0 || gc === giftWidth - 1;
+        const isRibbon = gc === Math.floor( giftWidth / 2 );
+        let char: string;
+
+        if ( gr === giftHeight - 1 && isRibbon ) char = prng.pick( [ '*', '&', '^' ] );
+        else if ( isBorder ) char = gc === 0 ? '[' : ']';
+        else if ( isRibbon ) char = '|';
+        else char = prng.pick( ASCII_CHARS.giftWrap );
+
+        setCell( grid, row, col, {
+          char, color: isRibbon ? ribbonColor : wrapColor,
+          alpha: 0.92, bold: isRibbon, kind: 'gift'
+        } );
+      }
+    }
+  }
 }
