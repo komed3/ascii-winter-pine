@@ -1,5 +1,5 @@
-import { FAIRY_LIGHT_COLORS, LANDSCAPE_COLORS } from './asciiPalette';
 import type { AsciiCell, GridMetrics, SceneData, Snowflake } from '../shared/types';
+import { FAIRY_LIGHT_COLORS, LANDSCAPE_COLORS } from './asciiPalette';
 
 
 const MONOSPACE_STACK = '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
@@ -119,5 +119,62 @@ export class SceneCanvasRenderer {
         else drawCell( ctx, landscapeCell, r, c, scene.metrics );
       }
     }
+  }
+
+  public renderFrame ( targetCanvas: HTMLCanvasElement, scene: SceneData, elapsedSec: number, snowflakes: Snowflake[] ) : void {
+    const ctx = targetCanvas.getContext( '2d' );
+    if ( ! ctx ) return;
+
+    const { width, height, fontSize } = scene.metrics;
+    const dpr = this.cachedDpr;
+
+    const expectedW = Math.max( 1, Math.round( width * dpr ) );
+    const expectedH = Math.max( 1, Math.round( height * dpr ) );
+
+    if ( targetCanvas.width !== expectedW || targetCanvas.height !== expectedH )
+      targetCanvas.width = expectedW, targetCanvas.height = expectedH;
+
+    ctx.setTransform( 1, 0, 0, 1, 0, 0 );
+    ctx.clearRect( 0, 0, expectedW, expectedH );
+
+    // Draw cached static background, hills, mountains, pine branches, ornaments, trunk, gifts
+    if ( this.cachedWidth === width && this.cachedHeight === height ) ctx.drawImage( this.staticLayer, 0, 0 );
+    ctx.setTransform( dpr, 0, 0, dpr, 0, 0 );
+
+    // Draw animated twinkling sky stars, colorful fairy lights, and glowing star topper
+    for ( const item of this.animatedCells ) {
+      const { row, col, cell } = item, phase = cell.phase ?? 0, speed = cell.twinkleSpeed ?? 1.8;
+      const pulse = 0.5 + 0.5 * Math.sin( elapsedSec * speed + phase );
+
+      if ( cell.kind === 'sky' ) {
+        const alpha = cell.alpha * ( 0.45 + 0.55 * pulse );
+        drawCell( ctx, cell, row, col, scene.metrics, alpha );
+      } else if ( cell.kind === 'star' ) {
+        const alpha = cell.alpha * ( 0.76 + 0.24 * pulse );
+        drawCell( ctx, cell, row, col, scene.metrics, alpha );
+      } else if ( cell.kind === 'light' ) {
+        const alpha = 0.48 + 0.52 * pulse, baseIdx = cell.lightIndex ?? 0;
+        const colorIdx = Math.floor( elapsedSec * 0.45 + phase ) % FAIRY_LIGHT_COLORS.length;
+        const activeColor = pulse > 0.25 ? cell.color : FAIRY_LIGHT_COLORS[ ( baseIdx + colorIdx ) % FAIRY_LIGHT_COLORS.length ];
+        const glowRadius = pulse > 0.5 ? 11 : 5;
+
+        drawCell( ctx, { ...cell, glowColor: activeColor, glowRadius }, row, col, scene.metrics, alpha, activeColor );
+      }
+    }
+
+    // Draw falling ASCII snowflakes across the scene
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = LANDSCAPE_COLORS.snowFlake;
+
+    for ( const flake of snowflakes ) {
+      const size = Math.max( 8, Math.round( fontSize * flake.fontScale ) );
+      ctx.font = `400 ${ size }px ${ MONOSPACE_STACK }`;
+      ctx.globalAlpha = flake.alpha;
+      ctx.fillText( flake.char, flake.x, flake.y );
+    }
+
+    ctx.restore();
   }
 }
