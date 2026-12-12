@@ -31,3 +31,45 @@ function drawCell (
   ctx.fillText( cell.char, x, y );
   ctx.restore();
 }
+
+function drawAtmosphereBackground ( ctx: CanvasRenderingContext2D, scene: SceneData ) : void {
+  const { width, height, offsetX, offsetY, cellWidth, cellHeight } = scene.metrics;
+  const { centerCol, topRow, baseRow, trunkBottomRow, maxRadiusCols } = scene.treeBounds;
+
+  // Deep alpine night sky gradient
+  const skyGrad = ctx.createLinearGradient( 0, 0, 0, height );
+  skyGrad.addColorStop( 0, LANDSCAPE_COLORS.skyBgTop );
+  skyGrad.addColorStop( 0.58, LANDSCAPE_COLORS.skyBgMid );
+  skyGrad.addColorStop( 1, LANDSCAPE_COLORS.skyBgHorizon );
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect( 0, 0, width, height );
+
+  // Subtle emerald & warm golden aura centered behind the tree
+  const treeCenterX = offsetX + ( centerCol + 0.5 ) * cellWidth;
+  const treeCenterY = offsetY + ( ( topRow + baseRow ) * 0.52 ) * cellHeight;
+  const auraRadius = Math.max( width, height ) * 0.38;
+
+  const treeAura = ctx.createRadialGradient(
+    treeCenterX, treeCenterY, auraRadius * 0.05, treeCenterX, treeCenterY, auraRadius
+  );
+
+  treeAura.addColorStop( 0, 'rgba(16, 185, 129, 0.12)' );
+  treeAura.addColorStop( 0.45, 'rgba(6, 78, 59, 0.06)' );
+  treeAura.addColorStop( 1, 'rgba(5, 10, 20, 0)' );
+  ctx.fillStyle = treeAura;
+  ctx.fillRect( 0, 0, width, height );
+
+  // Warm ground snow reflection directly beneath the tree
+  const baseGlowY = offsetY + ( trunkBottomRow + 0.5 ) * cellHeight;
+  const baseGlowRadius = Math.max( 80, maxRadiusCols * cellWidth * 1.35 );
+
+  const groundGlow = ctx.createRadialGradient(
+    treeCenterX, baseGlowY, 4, treeCenterX, baseGlowY, baseGlowRadius
+  );
+
+  groundGlow.addColorStop( 0, 'rgba(250, 204, 21, 0.09)' );
+  groundGlow.addColorStop( 0.5, 'rgba(16, 185, 129, 0.05)' );
+  groundGlow.addColorStop( 1, 'rgba(16, 29, 51, 0)' );
+  ctx.fillStyle = groundGlow;
+  ctx.fillRect(0, 0, width, height);
+}
