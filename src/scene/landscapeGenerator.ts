@@ -114,4 +114,18 @@ export function generateLandscape ( metrics: GridMetrics, treeBounds: TreeBounds
       } );
     }
   }
+
+  // 4. Rolling midground snow hills
+  for ( let c = 0; c < cols; c++ ) {
+    const crestRow = backHillRows[ c ];
+
+    setCell( grid, crestRow, c, {
+      char: prng.pick( ASCII_CHARS.hillCrest ), color: LANDSCAPE_COLORS.hillCrest,
+      alpha: 0.4, kind: 'hill'
+    } );
+
+    for ( let r = crestRow + 1; r < frontSnowRows[ c ]; r++ ) if ( prng.chance( 0.32 ) ) setCell( grid, r, c, {
+      char: prng.pick( [ '.', ',', ':', '-', '~' ] ), color: LANDSCAPE_COLORS.hillBody, alpha: 0.28, kind: 'hill'
+    } );
+  }
 }
