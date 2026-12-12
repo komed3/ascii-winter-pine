@@ -69,3 +69,13 @@ export const FAIRY_LIGHT_COLORS = [
   '#a78bfa', // violet starlight
   '#fef08a'  // bright warm white
 ] as const;
+
+
+/** Subdued winter night & snow palette so the centerpiece tree commands attention. */
+export const LANDSCAPE_COLORS = {
+  skyBgTop: '#050a14', skyBgMid: '#0a1324', skyBgHorizon: '#101d33', starDim: '#475569',
+  starMid: '#64748b', starBright: '#94a3b8', moon: '#94a3b8', mountainRidge: '#334155',
+  mountainBody: '#1e293b', distantTree: '#1a3330', hillCrest: '#4b647d', hillBody: '#2b3d52',
+  groundShadow: '#1e2b3c', groundFrost: '#3c526b', trunkDark: '#5c3a21', trunkMid: '#7c4d2b',
+  trunkLight: '#9a6338', starGold: '#fde047', starGlow: '#facc15', snowFlake: '#cbd5e1'
+} as const;
