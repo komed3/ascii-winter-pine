@@ -8,6 +8,10 @@
 
 @layer base {
   html, body, #root {
-    @apply w-full h-screen m-0 p-0 bg-[#060b14] overflow-hidden;
+    @apply w-full h-screen m-0 p-0 bg-[#060b14] overflow-hidden select-none;
+  }
+
+  a, button, select {
+    @apply cursor-pointer;
   }
 }
