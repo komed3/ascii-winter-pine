@@ -36,3 +36,36 @@ export const ASCII_CHARS = {
   distantTree: [ '^', 'A', '/', '\\', '|', '+', '*' ],
   snowParticles: [ '*', '.', '+', 'o', ',', "'" ]
 } as const;
+
+
+/** Multi-tone pine greens ranging from deep shadowed forest to sunlit/frosted tips. */
+export const PINE_GREENS = [
+  '#064e3b', // deep shadowed spruce
+  '#065f46', // dark forest pine
+  '#047857', // rich pine needle
+  '#059669', // vibrant emerald pine
+  '#10b981', // bright evergreen
+  '#34d399', // illuminated needle tip
+  '#6ee7b7'  // frosted highlight
+] as const;
+
+
+/** Rich ruby and crimson shades for red Christmas baubles. */
+export const ORNAMENT_REDS = [
+  '#b91c1c', // deep ruby shadow
+  '#dc2626', // classic crimson bauble
+  '#ef4444', // vibrant scarlet
+  '#f87171'  // specular highlight red
+] as const;
+
+
+/** Vibrant fairy light palette that pops against dark pine and winter night. */
+export const FAIRY_LIGHT_COLORS = [
+  '#fbbf24', // warm gold
+  '#38bdf8', // icy cyan
+  '#f472b6', // festive magenta
+  '#4ade80', // electric lime
+  '#fb923c', // warm amber
+  '#a78bfa', // violet starlight
+  '#fef08a'  // bright warm white
+] as const;
