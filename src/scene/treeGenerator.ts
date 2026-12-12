@@ -154,4 +154,31 @@ export function generateTree ( metrics: GridMetrics, prng: Prng ) : TreeGenerati
 
     occupiedDecor.add( `${ tip.row },${ tip.col }` );
   }
+
+  // 3. Place red Christmas baubles with generous spacing so they stand out cleanly
+  const shuffledInterior = [ ...interiorCoords ];
+
+  for ( let i = shuffledInterior.length - 1; i > 0; i-- ) {
+    const j = prng.int( 0, i );
+    [shuffledInterior[ i ], shuffledInterior[ j ] ] = [ shuffledInterior[ j ], shuffledInterior[ i ] ];
+  }
+
+  const targetOrnaments = Math.max( 8, Math.round( interiorCoords.length * 0.048 ) );
+  let placedOrnaments = 0;
+
+  for ( const pos of shuffledInterior ) {
+    if ( placedOrnaments >= targetOrnaments ) break;
+    if ( isNearOccupied( pos.row, pos.col, 2 ) ) continue;
+
+    const redIdx = prng.int( 1, ORNAMENT_REDS.length - 1 );
+    const baubleColor = ORNAMENT_REDS[ redIdx ];
+
+    setCell( grid, pos.row, pos.col, {
+      char: prng.pick( ASCII_CHARS.ornaments ), color: baubleColor, alpha: 1, bold: true,
+      glowColor: '#ef4444', glowRadius: 6, kind: 'ornament'
+    } );
+
+    occupiedDecor.add( `${ pos.row },${ pos.col }` );
+    placedOrnaments++;
+  }
 }
