@@ -1,5 +1,5 @@
+import type { AsciiCell, GridMetrics, Prng, TreeBounds } from '../shared/types';
 import { ASCII_CHARS, LANDSCAPE_COLORS } from './asciiPalette';
-import type { AsciiCell, GridMetrics, TreeBounds, Prng } from '../shared/types';
 
 
 function createEmptyGrid ( rows: number, cols: number ) : ( AsciiCell | null )[][] {
@@ -150,4 +150,30 @@ export function generateLandscape ( metrics: GridMetrics, treeBounds: TreeBounds
       }
     }
   }
+
+  // 6. Foreground snow plains & gentle warm/emerald reflection beneath the tree
+  for ( let c = 0; c < cols; c++ ) {
+    const groundRow = frontSnowRows[ c ], distFromTree = Math.abs( c - treeBounds.centerCol );
+    const underTreeGlow = Math.exp( -Math.pow( distFromTree / Math.max( 5, treeBounds.maxRadiusCols * 0.72 ), 2 ) );
+
+    setCell( grid, groundRow, c, {
+      char: prng.pick( [ '_', '-', '~', '=' ] ),
+      color: underTreeGlow > 0.35 ? '#5d7c94' : LANDSCAPE_COLORS.hillCrest,
+      alpha: 0.42 + underTreeGlow * 0.2, kind: 'groundSnow'
+    } );
+
+    for ( let r = groundRow + 1; r < rows; r++ ) {
+      const depth = ( r - groundRow ) / Math.max( 1, rows - groundRow );
+
+      if ( prng.chance( 0.45 - depth * 0.14 ) ) {
+        const char = prng.pick( [ '.', ',', '_', '-', '~', ':' ] );
+        const color = underTreeGlow > 0.45 && depth < 0.45 && prng.chance( 0.35 ) ? '#4e776c' :
+          depth < 0.35 ? LANDSCAPE_COLORS.groundFrost : LANDSCAPE_COLORS.groundShadow;
+
+        setCell( grid, r, c, { char, color, alpha: 0.34 - depth * 0.12 + underTreeGlow * 0.12, kind: 'groundSnow' } );
+      }
+    }
+  }
+
+  return grid;
 }
