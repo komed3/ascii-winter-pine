@@ -73,3 +73,20 @@ function drawAtmosphereBackground ( ctx: CanvasRenderingContext2D, scene: SceneD
   ctx.fillStyle = groundGlow;
   ctx.fillRect(0, 0, width, height);
 }
+
+
+/**
+ * Caches static sky/landscape/pine layers into an offscreen high-DPI canvas
+ * so animation frames stay smooth at 60fps.
+ */
+export class SceneCanvasRenderer {
+  private staticLayer: HTMLCanvasElement;
+  private animatedCells: Array< { row: number; col: number; cell: AsciiCell } > = [];
+  private cachedDpr = 1;
+  private cachedWidth = 0;
+  private cachedHeight = 0;
+
+  public constructor () {
+    this.staticLayer = document.createElement( 'canvas' );
+  }
+}
