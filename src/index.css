@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html, body, #root {
+    @apply w-full h-screen m-0 p-0 bg-[#060b14] overflow-hidden;
+  }
+}
