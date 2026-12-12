@@ -89,4 +89,35 @@ export class SceneCanvasRenderer {
   public constructor () {
     this.staticLayer = document.createElement( 'canvas' );
   }
+
+  public prepare ( scene: SceneData, dpr: number ) : void {
+    const { width, height, rows, cols } = scene.metrics;
+    this.cachedDpr = dpr;
+    this.cachedWidth = width;
+    this.cachedHeight = height;
+
+    this.staticLayer.width = Math.max( 1, Math.round( width * dpr ) );
+    this.staticLayer.height = Math.max( 1, Math.round( height * dpr ) );
+
+    const ctx = this.staticLayer.getContext( '2d' );
+    if ( ! ctx ) return;
+
+    ctx.setTransform( dpr, 0, 0, dpr, 0, 0 );
+    drawAtmosphereBackground( ctx, scene );
+
+    this.animatedCells = [];
+
+    for ( let r = 0; r < rows; r++ ) for ( let c = 0; c < cols; c++ ) {
+      const treeCell = scene.treeGrid[ r ]?.[ c ] ?? null;
+      const landscapeCell = scene.landscapeGrid[ r ]?.[ c ] ?? null;
+
+      if ( treeCell ) {
+        if ( isAnimatedCell( treeCell ) ) this.animatedCells.push( { row: r, col: c, cell: treeCell } );
+        else drawCell( ctx, treeCell, r, c, scene.metrics );
+      } else if ( landscapeCell ) {
+        if ( isAnimatedCell( landscapeCell ) ) this.animatedCells.push( { row: r, col: c, cell: landscapeCell } );
+        else drawCell( ctx, landscapeCell, r, c, scene.metrics );
+      }
+    }
+  }
 }
