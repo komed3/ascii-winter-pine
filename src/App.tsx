@@ -8,6 +8,12 @@ import { buildScene } from '@/src/scene/sceneBuilder';
 import { generateRandomSeed } from '@/src/utils/prng';
 
 
+function prefersReducedMotion () : boolean {
+  if ( typeof window === 'undefined' || typeof window.matchMedia !== 'function' ) return false;
+  return window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+}
+
+
 export default function App () {
   return (
     <></>
