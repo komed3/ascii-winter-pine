@@ -71,4 +71,23 @@ export function generateLandscape ( metrics: GridMetrics, treeBounds: TreeBounds
       } );
     }
   }
+
+  // 2. Soft crescent moon in upper sky away from the centerpiece tree
+  if ( cols >= 48 ) {
+    const moonOnLeft = treeBounds.centerCol > cols * 0.48 ? prng.chance( 0.65 ) : prng.chance( 0.35 );
+    const moonCol = moonOnLeft
+      ? Math.max( 6, Math.round( cols * prng.range( 0.12, 0.22 ) ) )
+      : Math.min( cols - 7, Math.round( cols * prng.range( 0.78, 0.88 ) ) );
+    const moonRow = Math.max( 3, Math.round( rows * prng.range( 0.1, 0.18 ) ) );
+
+    const crescent = [
+      { dr: -1, dc: 0, char: '_' }, { dr: -1, dc: 1, char: '.' },
+      { dr: 0, dc: -1, char: '(' }, { dr: 0, dc: 0, char: 'c' },
+      { dr: 1, dc: 0, char: '`' }, { dr: 1, dc: 1, char: '-' }
+    ];
+
+    for ( const { dr, dc, char } of crescent ) if ( moonRow + dr < mountainRidgeRows[ moonCol + dc ] - 1) setCell(
+      grid, moonRow + dr, moonCol + dc, { char: char, color: LANDSCAPE_COLORS.moon, alpha: 0.42, kind: 'moon'
+    } );
+  }
 }
