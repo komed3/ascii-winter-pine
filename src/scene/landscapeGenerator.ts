@@ -50,4 +50,25 @@ export function generateLandscape ( metrics: GridMetrics, treeBounds: TreeBounds
     const groundRow = Math.round( treeBounds.trunkBottomRow + 1 - moundLift * 0.5 + driftWave );
     frontSnowRows[ c ] = Math.max( treeBounds.trunkBottomRow, Math.min( rows - 2, groundRow ) );
   }
+
+  // 1. Subtle starry winter sky
+  const skyLimitRow = Math.max( 6, mountainBaseRow ), starDensity = 0.028;
+
+  for ( let r = 0; r < skyLimitRow; r++ ) for ( let c = 0; c < cols; c++ ) {
+    if ( r >= mountainRidgeRows[ c ] ) continue;
+
+    // Keep immediate aura around tree star clean
+    if ( Math.abs( c - treeBounds.centerCol ) < 5 && Math.abs( r - treeBounds.topRow ) < 4 ) continue;
+
+    if ( prng.chance( starDensity ) ) {
+      const brightness = prng.next();
+      const char = brightness > 0.82 ? '+' : brightness > 0.55 ? '*' : prng.pick( [ '.', '`', "'" ] );
+      const color = brightness > 0.78 ? LANDSCAPE_COLORS.starBright : brightness > 0.42 ? LANDSCAPE_COLORS.starMid : LANDSCAPE_COLORS.starDim;
+
+      setCell( grid, r, c, {
+        char, color, alpha: 0.24 + brightness * 0.34, kind: 'sky', phase: prng.range( 0, Math.PI * 2 ),
+        twinkleSpeed: prng.range( 0.5, 1.4 )
+      } );
+    }
+  }
 }
