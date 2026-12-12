@@ -75,6 +75,18 @@ function drawAtmosphereBackground ( ctx: CanvasRenderingContext2D, scene: SceneD
 }
 
 
+/** Creates a 2D grid of nulls to represent an empty ASCII scene. */
+export function createEmptyGrid ( rows: number, cols: number ) : ( AsciiCell | null )[][] {
+  return Array.from( { length: rows }, () => Array< AsciiCell | null >( cols ).fill( null ) );
+}
+
+
+/** Safely sets a cell in the grid if the row/col is within bounds. */
+export function setCell ( grid: ( AsciiCell | null )[][], row: number, col: number, cell: AsciiCell ) : void {
+  if ( row >= 0 && row < grid.length && col >= 0 && col < grid[ 0 ].length ) grid[ row ][ col ] = cell;
+}
+
+
 /**
  * Caches static sky/landscape/pine layers into an offscreen high-DPI canvas
  * so animation frames stay smooth at 60fps.
