@@ -11,6 +11,24 @@ export interface Prng {
 const SEED_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 
+function hashInt ( n: number, salt: number ) : number {
+  let x = ( n ^ salt ) >>> 0;
+  x = Math.imul( x ^ ( x >>> 16 ), 0x45d9f3b );
+  x = Math.imul( x ^ ( x >>> 16 ), 0x45d9f3b );
+  x = ( x ^ ( x >>> 16 ) ) >>> 0;
+  return x / 4294967296;
+}
+
+function smoothstep ( t: number ) : number {
+  return t * t * ( 3 - 2 * t );
+}
+
+function valueNoise1D ( x: number, salt: number ) : number {
+  const i = Math.floor( x ), a = hashInt( i, salt );
+  return a + ( hashInt( i + 1, salt ) - a ) * smoothstep( x - i );
+}
+
+
 /** Generates a compact, readable 8-character alphanumeric seed. */
 export function generateRandomSeed () : string {
   const len = SEED_ALPHABET.length; let res = '';
