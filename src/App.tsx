@@ -27,38 +27,21 @@ export default function App () {
 
   const handleCanvasReady = useCallback( ( canvas: HTMLCanvasElement | null ) => { canvasRef.current = canvas }, [] );
   const handleRandomizeSeed = useCallback( () => { setSeed( generateRandomSeed() ) }, [] );
+  const handleApplySeed = useCallback( ( nextSeed: string ) => { setSeed( nextSeed ) }, [] );
+  const handleTogglePlay = useCallback( () => { setIsPlaying( prev => ! prev ) }, [] );
+  const handleDownloadPng = useCallback( () => { downloadScenePng( canvasRef.current, scene.seed ) }, [ scene.seed ] );
+  const handleDownloadTxt = useCallback( () => { downloadSceneTxt( scene ) }, [ scene ] );
 
-  const handleApplySeed = useCallback((nextSeed: string) => {
-    setSeed(nextSeed);
-  }, []);
-
-  const handleTogglePlay = useCallback(() => {
-    setIsPlaying((prev) => !prev);
-  }, []);
-
-  const handleDownloadPng = useCallback(() => {
-    downloadScenePng(canvasRef.current, scene.seed);
-  }, [scene.seed]);
-
-  const handleDownloadTxt = useCallback(() => {
-    downloadSceneTxt(scene);
-  }, [scene]);
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
-        return;
-      }
-      if (event.code === 'Space') {
-        event.preventDefault();
-        setSeed(generateRandomSeed());
-      }
+  useEffect( () => {
+    const handleKeyDown = ( e: KeyboardEvent ) => {
+      const target = e.target as HTMLElement | null;
+      if ( target && ( target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' ) ) return;
+      if ( e.code === 'Space' ) e.preventDefault(), setSeed( generateRandomSeed() );
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+    window.addEventListener( 'keydown', handleKeyDown );
+    return () => window.removeEventListener( 'keydown', handleKeyDown );
+  }, [] );
 
 
   return (
