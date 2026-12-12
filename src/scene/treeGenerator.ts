@@ -1,7 +1,7 @@
 import type { Prng } from '../shared/types';
 import { ASCII_CHARS, FAIRY_LIGHT_COLORS, LANDSCAPE_COLORS, ORNAMENT_REDS, PINE_GREENS } from './asciiPalette';
 import type { AsciiCell, GridMetrics, TreeBounds } from '../shared/types';
-import { createEmptyGrid } from './canvasRenderer';
+import { createEmptyGrid, setCell } from './canvasRenderer';
 
 
 interface TreeGenerationResult {
@@ -49,4 +49,69 @@ export function generateTree ( metrics: GridMetrics, prng: Prng ) : TreeGenerati
   // Track foliage coordinates for ornament and fairy-light placement
   const interiorCoords: Array< { row: number; col: number; normY: number; relX: number } > = [];
   const tipCoords: Array< { row: number; col: number } > = [];
+
+  // 1. Build tiered pine boughs
+  for ( let r = foliageTopRow; r <= foliageBottomRow; r++ ) {
+    const progress = ( r - foliageTopRow ) / Math.max( 1, foliageHeight - 1 ); // 0 at apex, 1 at bottom
+    const tierScaled = progress * tierCount;
+    const tierIndex = Math.min( tierCount - 1, Math.floor( tierScaled ) );
+    const withinTier = tierScaled - tierIndex; // 0 at top of tier, 1 at bottom of tier
+
+    // Base conical silhouette + layered tier flares
+    const baseEnvelope = Math.pow( progress, 0.88 ) * maxRadiusCols;
+    const tierFlare = Math.pow( withinTier, 1.15 ) * ( maxRadiusCols * flareFactor * ( 0.45 + 0.55 * progress ) );
+    const tierIndent = withinTier < 0.14 && tierIndex > 0 ? ( 0.14 - withinTier ) * 4.5 : 0;
+    const rawRadius = Math.max( 0.8, baseEnvelope * 0.78 + tierFlare - tierIndent );
+
+    // Subtle organic left/right edge variation
+    const leftJitter = ( prng.fbm1D( r * 0.45, branchNoiseOffset, 2 ) - 0.5 ) * 2.2;
+    const rightJitter = ( prng.fbm1D( r * 0.45 + 71, branchNoiseOffset + 19, 2 ) - 0.5 ) * 2.2;
+
+    const leftCol = Math.round( centerCol - rawRadius * ( 1 - asymmetryBias ) + leftJitter );
+    const rightCol = Math.round( centerCol + rawRadius * ( 1 + asymmetryBias ) + rightJitter );
+    const rowWidth = Math.max( 1, rightCol - leftCol );
+
+    for ( let c = leftCol; c <= rightCol; c++ ) {
+      const distFromCenter = c - centerCol;
+      const edgeDist = Math.min( c - leftCol, rightCol - c );
+      const normX = Math.abs( distFromCenter ) / Math.max( 1, rowWidth * 0.5 );
+
+      // Leave occasional tiny air gaps near outer bough tips for natural branch separation
+      if ( edgeDist === 0 && withinTier > 0.72 && prng.chance( 0.22 ) ) continue;
+
+      // Select programmatic ASCII character based on position within the bough
+      let char: string;
+
+      if ( r === foliageTopRow && Math.abs( distFromCenter ) <= 1 ) {
+        char = distFromCenter === 0 ? '^' : distFromCenter < 0 ? '/' : '\\';
+      } else if ( c === leftCol ) {
+        char = withinTier > 0.78 ? prng.pick( ASCII_CHARS.pineTip ) : prng.pick( ASCII_CHARS.pineEdgeLeft );
+        tipCoords.push( { row: r, col: c } );
+      } else if ( c === rightCol ) {
+        char = withinTier > 0.78 ? prng.pick( ASCII_CHARS.pineTip ) : prng.pick( ASCII_CHARS.pineEdgeRight );
+        tipCoords.push( { row: r, col: c } );
+      } else if ( withinTier > 0.88 && prng.chance( 0.55 ) ) {
+        char = prng.pick( ASCII_CHARS.pineTip );
+      } else if ( normX < 0.58 ) {
+        char = prng.pick( ASCII_CHARS.pineCore );
+      } else {
+        char = prng.pick( ASCII_CHARS.pineMid );
+      }
+
+      // Multi-tone green shading: darker inside/underneath each tier, brighter at outer frosted tips
+      const shadeNoise = ( prng.next() - 0.5 ) * 1.4;
+      const tierBrightness = withinTier * 2.4, radialBrightness = normX * 2.6;
+      const depthScore = tierBrightness + radialBrightness + shadeNoise;
+      const greenIdx = Math.max( 0, Math.min( PINE_GREENS.length - 1, Math.round( depthScore ) ) );
+
+      setCell( grid, r, c, {
+        char, color: PINE_GREENS[ greenIdx ], alpha: 0.94 + prng.range( -0.06, 0.06 ),
+        bold: greenIdx >= 4 && prng.chance( 0.35 ), kind: 'needle'
+      } );
+
+      if ( edgeDist >= 1 && r > foliageTopRow + 1 ) interiorCoords.push( {
+        row: r, col: c, normY: progress, relX: distFromCenter
+      } );
+    }
+  }
 }
