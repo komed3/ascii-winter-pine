@@ -1,6 +1,6 @@
-import type { AsciiCell, GridMetrics, Prng, TreeBounds } from '../shared/types';
-import { ASCII_CHARS, LANDSCAPE_COLORS } from './asciiPalette';
-import { createEmptyGrid, setCell } from './canvasRenderer';
+import { ASCII_CHARS, LANDSCAPE_COLORS } from '@/src/scene/asciiPalette';
+import { createEmptyGrid, setCell } from '@/src/scene/canvasRenderer';
+import type { AsciiCell, GridMetrics, Prng, TreeBounds } from '@/src/shared/types';
 
 
 /**

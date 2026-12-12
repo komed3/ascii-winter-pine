@@ -1,5 +1,5 @@
-import type { GridMetrics, Prng, Snowflake } from '../shared/types';
-import { ASCII_CHARS } from './asciiPalette';
+import { ASCII_CHARS } from '@/src/scene/asciiPalette';
+import type { GridMetrics, Prng, Snowflake } from '@/src/shared/types';
 
 
 /** Creates a parallax set of animated ASCII snow particles across the viewport. */

@@ -1,4 +1,4 @@
-import type { Prng } from '../shared/types';
+import type { Prng } from '@/src/shared/types';
 
 
 const SEED_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';

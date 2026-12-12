@@ -1,9 +1,9 @@
-import type { SceneData } from '../shared/types';
-import { createPrng } from '../utils/prng';
-import { computeGridMetrics } from './gridMetrics';
-import { generateLandscape } from './landscapeGenerator';
-import { createSnowflakes } from './snowSystem';
-import { generateTree } from './treeGenerator';
+import { computeGridMetrics } from '@/src/scene/gridMetrics';
+import { generateLandscape } from '@/src/scene/landscapeGenerator';
+import { createSnowflakes } from '@/src/scene/snowSystem';
+import { generateTree } from '@/src/scene/treeGenerator';
+import type { SceneData } from '@/src/shared/types';
+import { createPrng } from '@/src/utils/prng';
 
 
 /**
