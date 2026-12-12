@@ -181,4 +181,21 @@ export function generateTree ( metrics: GridMetrics, prng: Prng ) : TreeGenerati
     occupiedDecor.add( `${ pos.row },${ pos.col }` );
     placedOrnaments++;
   }
+
+  // 4. Programmatic ASCII Star Topper
+  const starPattern: Array< { dr: number; dc: number; char: string; bright: boolean } > = [
+    { dr: -2, dc: 0, char: '^', bright: false }, { dr: -1, dc: -1, char: '/', bright: false },
+    { dr: -1, dc: 0, char: '|', bright: true }, { dr: -1, dc: 1, char: '\\', bright: false },
+    { dr: 0, dc: -2, char: '-', bright: false }, { dr: 0, dc: -1, char: '<', bright: true },
+    { dr: 0, dc: 0, char: prng.pick( ASCII_CHARS.starCore ), bright: true },
+    { dr: 0, dc: 1, char: '>', bright: true }, { dr: 0, dc: 2, char: '-', bright: false },
+    { dr: 1, dc: -1, char: '\\', bright: false }, { dr: 1, dc: 0, char: '|', bright: true },
+    { dr: 1, dc: 1, char: '/', bright: false }
+  ];
+
+  for ( const part of starPattern ) setCell( grid, starCenterRow + part.dr, centerCol + part.dc, {
+    char: part.char, color: part.bright ? LANDSCAPE_COLORS.starGold : LANDSCAPE_COLORS.starGlow,
+    alpha: part.bright ? 1 : 0.85, bold: part.bright, glowColor: LANDSCAPE_COLORS.starGlow,
+    glowRadius: part.bright ? 14 : 7, kind: 'star', phase: prng.range( 0, Math.PI * 2 ), twinkleSpeed: 1.5
+  } );
 }
