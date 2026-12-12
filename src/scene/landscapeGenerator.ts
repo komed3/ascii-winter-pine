@@ -128,4 +128,26 @@ export function generateLandscape ( metrics: GridMetrics, treeBounds: TreeBounds
       char: prng.pick( [ '.', ',', ':', '-', '~' ] ), color: LANDSCAPE_COLORS.hillBody, alpha: 0.28, kind: 'hill'
     } );
   }
+
+  // 5. Distant faint background pine trees along the midground hills (away from center tree)
+  const distantTreeCount = Math.max( 2, Math.floor( cols / 22 ) );
+
+  for ( let i = 0; i < distantTreeCount; i++ ) {
+    const candidateCol = prng.int( 3, cols - 4 );
+    const safeClearance = treeBounds.maxRadiusCols + 5;
+    if ( Math.abs( candidateCol - treeBounds.centerCol ) < safeClearance ) continue;
+
+    const baseR = backHillRows[ candidateCol ], height = prng.int( 3, 5 );
+
+    for ( let h = 0; h < height; h++ ) {
+      const r = baseR - h, halfW = Math.floor( ( height - 1 - h ) * 0.65 );
+
+      for ( let dc = -halfW; dc <= halfW; dc++ ) {
+        const c = candidateCol + dc;
+        const char = h === height - 1 ? '^' : dc === -halfW ? '/' : dc === halfW ? '\\' : prng.pick( [ '+', '*', '|', 'A' ] );
+
+        setCell( grid, r, c, { char, color: LANDSCAPE_COLORS.distantTree, alpha: 0.36, kind: 'distantTree' } );
+      }
+    }
+  }
 }
