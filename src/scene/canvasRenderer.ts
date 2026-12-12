@@ -1,5 +1,5 @@
-import type { AsciiCell, GridMetrics, SceneData, Snowflake } from '../shared/types';
-import { FAIRY_LIGHT_COLORS, LANDSCAPE_COLORS } from './asciiPalette';
+import { FAIRY_LIGHT_COLORS, LANDSCAPE_COLORS } from '@/src/scene/asciiPalette';
+import type { AsciiCell, GridMetrics, SceneData, Snowflake } from '@/src/shared/types';
 
 
 const MONOSPACE_STACK = '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';

@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { SceneCanvasRenderer } from '../scene/canvasRenderer';
-import { stepSnowflakes } from '../scene/snowSystem';
-import type { SceneData } from '../shared/types';
+
+import { SceneCanvasRenderer } from '@/src/scene/canvasRenderer';
+import { stepSnowflakes } from '@/src/scene/snowSystem';
+import type { SceneData } from '@/src/shared/types';
 
 
 interface WinterCanvasProps {

@@ -1,4 +1,4 @@
-import type { GridMetrics } from '../shared/types';
+import type { GridMetrics } from '@/src/shared/types';
 
 
 /**
