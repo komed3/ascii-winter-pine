@@ -49,3 +49,38 @@ export function hashSeed ( seed: string ) : number {
 
   return hash >>> 0;
 }
+
+
+/** Creates a deterministic Mulberry32 PRNG instance for a seed string. */
+export function createPrng ( seed: string ) : Prng {
+  let state = hashSeed( seed ) || 1;
+  const baseSalt = state;
+
+  const next = () : number => {
+    state = ( state + 0x6d2b79f5 ) >>> 0;
+
+    let t = Math.imul( state ^ ( state >>> 15 ), 1 | state );
+    t = ( t + Math.imul( t ^ ( t >>> 7 ), 61 | t ) ) ^ t;
+
+    return ( ( t ^ ( t >>> 14 ) ) >>> 0 ) / 4294967296;
+  };
+
+  const range = ( min: number, max: number ) : number => min + ( max - min ) * next();
+  const int = ( min: number, maxInclusive: number ) : number => Math.floor( range( min, maxInclusive + 1 ) );
+  const chance = ( probability: number ) : boolean => next() < probability;
+  const pick = < T > ( items: readonly T[] ) : T => items[ Math.floor( next() * items.length ) ];
+
+  const fbm1D = ( x: number, seedOffset: number, octaves = 3 ) : number => {
+    const salt = ( baseSalt + Math.imul( seedOffset, 2654435761 ) ) >>> 0;
+    let total = 0, amplitude = 1, frequency = 1, maxAmplitude = 0;
+
+    for ( let o = 0; o < octaves; o++ ) {
+      total += valueNoise1D( x * frequency, ( salt + o * 1013 ) >>> 0 ) * amplitude;
+      maxAmplitude += amplitude, amplitude *= 0.5, frequency *= 2.02;
+    }
+
+    return total / maxAmplitude;
+  };
+
+  return { next, range, int, chance, pick, fbm1D };
+}
