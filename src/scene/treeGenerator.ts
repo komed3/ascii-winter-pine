@@ -7,12 +7,3 @@ interface TreeGenerationResult {
   grid: ( AsciiCell | null )[][];
   bounds: TreeBounds;
 }
-
-
-function createEmptyGrid ( rows: number, cols: number ) : ( AsciiCell | null )[][] {
-  return Array.from( { length: rows }, () => Array< AsciiCell | null >( cols ).fill( null ) );
-}
-
-function setCell ( grid: ( AsciiCell | null )[][], row: number, col: number, cell: AsciiCell ) : void {
-  if ( row >= 0 && row < grid.length && col >= 0 && col < grid[ 0 ].length ) grid[ row ][ col ] = cell;
-}
