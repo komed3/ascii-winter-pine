@@ -27,3 +27,22 @@ export function createSnowflakes ( metrics: GridMetrics, prng: Prng ) : Snowflak
 
   return flakes;
 }
+
+
+/** Advances snow particle positions by deltaTime (in seconds) with seamless wrap-around. */
+export function stepSnowflakes ( flakes: Snowflake[], width: number, height: number, deltaSec: number, elapsedSec: number ) : void {
+  const dt = Math.min( 0.1, deltaSec );
+
+  for ( const flake of flakes ) {
+    flake.y += flake.speedY * dt;
+    flake.x += ( flake.driftX + Math.sin( elapsedSec * flake.swayFreq + flake.phase ) * flake.swayAmp ) * dt;
+
+    if ( flake.y > height + 14 ) {
+      flake.y = -14;
+      flake.x = ( ( flake.x % width ) + width ) % width;
+    }
+
+    if ( flake.x < -14 ) flake.x += width + 28;
+    else if ( flake.x > width + 14 ) flake.x -= width + 28;
+  }
+}
