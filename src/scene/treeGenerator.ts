@@ -114,4 +114,44 @@ export function generateTree ( metrics: GridMetrics, prng: Prng ) : TreeGenerati
       } );
     }
   }
+
+  // 2. Place colorful twinkling fairy lights along programmatic garland curves + sparkles
+  const occupiedDecor = new Set< string >();
+  const isNearOccupied = ( r: number, c: number, minDist = 2 ) : boolean => {
+    for ( let dr = -minDist; dr <= minDist; dr++ ) for ( let dc = -minDist; dc <= minDist; dc++ )
+      if ( Math.abs( dr ) + Math.abs( dc ) <= minDist && occupiedDecor.has( `${ r + dr },${ c + dc }` ) )
+        return true;
+ 
+    return false;
+  };
+
+  for ( const pos of interiorCoords ) {
+    const waveValue = Math.sin( ( pos.row - pos.relX * garlandSlope ) * ( ( Math.PI * 2 ) / garlandSpacing ) + garlandPhase );
+    const onGarland = Math.abs( waveValue ) > 0.92, randomSparkle = prng.chance( 0.045 );
+
+    if ( ( onGarland || randomSparkle ) && ! isNearOccupied( pos.row, pos.col, 1 ) ) {
+      const lightIndex = prng.int( 0, FAIRY_LIGHT_COLORS.length - 1 );
+      const color = FAIRY_LIGHT_COLORS[ lightIndex ];
+
+      setCell( grid, pos.row, pos.col, {
+        char: prng.pick( ASCII_CHARS.lights ), color, alpha: 1, bold: true, glowColor: color, glowRadius: 9,
+        kind: 'light', phase: prng.range( 0, Math.PI * 2 ), twinkleSpeed: prng.range( 1.6, 3.8 ), lightIndex
+      } );
+
+      occupiedDecor.add( `${ pos.row },${ pos.col }` );
+    }
+  }
+
+  // Also sprinkle a few tip lights for silhouette sparkle
+  for ( const tip of tipCoords ) if ( prng.chance( 0.09 ) && ! isNearOccupied( tip.row, tip.col, 2 ) ) {
+    const lightIndex = prng.int( 0, FAIRY_LIGHT_COLORS.length - 1 );
+    const color = FAIRY_LIGHT_COLORS[ lightIndex ];
+
+    setCell( grid, tip.row, tip.col, {
+      char: prng.pick( [ '*', '+', '$', '%' ] ), color, alpha: 1, bold: true, glowColor: color, glowRadius: 10,
+      kind: 'light', phase: prng.range( 0, Math.PI * 2 ), twinkleSpeed: prng.range( 1.8, 4.0 ), lightIndex
+    } );
+
+    occupiedDecor.add( `${ tip.row },${ tip.col }` );
+  }
 }
