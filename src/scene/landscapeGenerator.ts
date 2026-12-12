@@ -90,4 +90,28 @@ export function generateLandscape ( metrics: GridMetrics, treeBounds: TreeBounds
       grid, moonRow + dr, moonCol + dc, { char: char, color: LANDSCAPE_COLORS.moon, alpha: 0.42, kind: 'moon'
     } );
   }
+
+  // 3. Distant jagged mountain ridges (subdued slate-indigo)
+  for ( let c = 0; c < cols; c++ ) {
+    const ridgeRow = mountainRidgeRows[ c ];
+    const prevRidge = mountainRidgeRows[ Math.max( 0, c - 1 ) ];
+    const nextRidge = mountainRidgeRows[ Math.min( cols - 1, c + 1 ) ];
+
+    let ridgeChar = '^';
+    if ( prevRidge > ridgeRow && nextRidge >= ridgeRow ) ridgeChar = '/';
+    else if ( nextRidge > ridgeRow && prevRidge >= ridgeRow ) ridgeChar = '\\';
+    else if ( ridgeRow < prevRidge && ridgeRow < nextRidge ) ridgeChar = '^';
+    else ridgeChar = prng.pick( [ '^', '_', '~', '-' ] );
+
+    setCell( grid, ridgeRow, c, { char: ridgeChar, color: LANDSCAPE_COLORS.mountainRidge, alpha: 0.42, kind: 'mountain' } );
+
+    for ( let r = ridgeRow + 1; r < backHillRows[ c ]; r++ ) {
+      const slopeShade = ( r - ridgeRow ) / Math.max( 1, backHillRows[ c ] - ridgeRow );
+
+      if ( prng.chance( 0.42 - slopeShade * 0.16 ) ) setCell( grid, r, c, {
+        char: prng.pick( ASCII_CHARS.mountainBody ), color: LANDSCAPE_COLORS.mountainBody,
+        alpha: 0.28 - slopeShade * 0.08, kind: 'mountain'
+      } );
+    }
+  }
 }
