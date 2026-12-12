@@ -24,4 +24,9 @@ export function SceneControls( { seed, isPlaying, onApplySeed, onRandomizeSeed, 
     if ( cleaned ) onApplySeed( cleaned );
     else onRandomizeSeed();
   };
+
+
+  return (
+    <></>
+  );
 }
