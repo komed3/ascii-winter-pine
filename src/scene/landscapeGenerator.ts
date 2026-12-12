@@ -28,4 +28,26 @@ export function generateLandscape ( metrics: GridMetrics, treeBounds: TreeBounds
   const mountainRidgeRows: number[] = [];
   const backHillRows: number[] = [];
   const frontSnowRows: number[] = [];
+
+  for ( let c = 0; c < cols; c++ ) {
+    const nx = c / Math.max( 1, cols );
+
+    // Jagged alpine mountain skyline
+    const peakNoise = prng.fbm1D( nx * 5.5, noiseSeedA, 3 );
+    const valleyDip = Math.exp( -Math.pow( ( c - treeBounds.centerCol ) / Math.max( 8, cols * 0.16 ), 2 ) ) * 0.25;
+    const mHeight = Math.round( ( peakNoise - valleyDip * 0.3 ) * Math.max( 4, rows * 0.22 ) );
+    mountainRidgeRows[ c ] = Math.max( 4, mountainBaseRow - mHeight );
+
+    // Midground rolling snow hill
+    const hillNoise = prng.fbm1D( nx * 3.2, noiseSeedB, 2 );
+    const hillRow = Math.round( horizonRow - 2 - hillNoise * Math.max( 2, rows * 0.08 ) );
+    backHillRows[ c ] = Math.min( horizonRow, Math.max( mountainRidgeRows[ c ] + 2, hillRow ) );
+
+    // Foreground ground snow contour anchored gently beneath tree trunk
+    const distFromCenter = Math.abs( c - treeBounds.centerCol );
+    const moundLift = Math.exp( -Math.pow( distFromCenter / Math.max( 6, treeBounds.maxRadiusCols * 0.9 ), 2 ) ) * 1.4;
+    const driftWave = ( prng.fbm1D( nx * 4.0, noiseSeedC, 2 ) - 0.5 ) * 2.2;
+    const groundRow = Math.round( treeBounds.trunkBottomRow + 1 - moundLift * 0.5 + driftWave );
+    frontSnowRows[ c ] = Math.max( treeBounds.trunkBottomRow, Math.min( rows - 2, groundRow ) );
+  }
 }
