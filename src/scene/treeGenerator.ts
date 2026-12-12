@@ -198,4 +198,14 @@ export function generateTree ( metrics: GridMetrics, prng: Prng ) : TreeGenerati
     alpha: part.bright ? 1 : 0.85, bold: part.bright, glowColor: LANDSCAPE_COLORS.starGlow,
     glowRadius: part.bright ? 14 : 7, kind: 'star', phase: prng.range( 0, Math.PI * 2 ), twinkleSpeed: 1.5
   } );
+
+  // 5. Textured Trunk
+  const trunkHalfWidth = Math.max( 1, Math.min( 3, Math.round( maxRadiusCols * 0.13 ) ) );
+
+  for ( let r = foliageBottomRow + 1; r <= trunkBottomRow; r++ ) for ( let dc = -trunkHalfWidth; dc <= trunkHalfWidth; dc++ ) {
+    const isEdge = Math.abs( dc ) === trunkHalfWidth, char = isEdge ? '|' : prng.pick( ASCII_CHARS.trunk );
+    const color = dc < 0 ? LANDSCAPE_COLORS.trunkDark : dc === 0 ? LANDSCAPE_COLORS.trunkMid : LANDSCAPE_COLORS.trunkLight;
+
+    setCell( grid, r, centerCol + dc, { char, color, alpha: 0.95, bold: ! isEdge && prng.chance( 0.4 ), kind: 'trunk' } );
+  }
 }
