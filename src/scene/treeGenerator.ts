@@ -1,6 +1,5 @@
-import type { Prng } from '../shared/types';
+import type { AsciiCell, GridMetrics, Prng, TreeBounds } from '../shared/types';
 import { ASCII_CHARS, FAIRY_LIGHT_COLORS, LANDSCAPE_COLORS, ORNAMENT_REDS, PINE_GREENS } from './asciiPalette';
-import type { AsciiCell, GridMetrics, TreeBounds } from '../shared/types';
 import { createEmptyGrid, setCell } from './canvasRenderer';
 
 
@@ -242,4 +241,9 @@ export function generateTree ( metrics: GridMetrics, prng: Prng ) : TreeGenerati
       }
     }
   }
+
+  return { grid, bounds: {
+    centerCol, topRow: starCenterRow - 2, baseRow: foliageBottomRow,
+    trunkBottomRow, maxRadiusCols
+  } };
 }
