@@ -1,4 +1,4 @@
-import type { SceneData } from '../shared/types';
+import type { SceneData } from '@/src/shared/types';
 
 
 function triggerDownload ( blob: Blob, filename: string ) : void {
