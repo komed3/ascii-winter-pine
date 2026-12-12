@@ -1,15 +1,7 @@
-export interface Prng {
-  next: () => number;
-  range: ( min: number, max: number ) => number;
-  int: ( min: number, maxInclusive: number ) => number;
-  chance: ( probability: number ) => boolean;
-  pick: < T > ( items: readonly T[] ) => T;
-  fbm1D: ( x: number, seedOffset: number, octaves?: number ) => number;
-}
+import type { Prng } from '../shared/types';
 
 
 const SEED_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-
 
 function hashInt ( n: number, salt: number ) : number {
   let x = ( n ^ salt ) >>> 0;
