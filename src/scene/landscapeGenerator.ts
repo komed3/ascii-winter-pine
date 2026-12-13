@@ -65,7 +65,7 @@ export function generateLandscape ( metrics: GridMetrics, treeBounds: TreeBounds
   }
 
   // 2. Soft crescent moon in upper sky away from the centerpiece tree
-  if ( cols >= 48 ) {
+  /*if ( cols >= 48 ) {
     const moonOnLeft = treeBounds.centerCol > cols * 0.48 ? prng.chance( 0.65 ) : prng.chance( 0.35 );
     const moonCol = moonOnLeft
       ? Math.max( 6, Math.round( cols * prng.range( 0.12, 0.22 ) ) )
@@ -81,7 +81,7 @@ export function generateLandscape ( metrics: GridMetrics, treeBounds: TreeBounds
     for ( const { dr, dc, char } of crescent ) if ( moonRow + dr < mountainRidgeRows[ moonCol + dc ] - 1) setCell(
       grid, moonRow + dr, moonCol + dc, { char: char, color: LANDSCAPE_COLORS.moon, alpha: 0.42, kind: 'moon'
     } );
-  }
+  }*/
 
   // 3. Distant jagged mountain ridges (subdued slate-indigo)
   for ( let c = 0; c < cols; c++ ) {
