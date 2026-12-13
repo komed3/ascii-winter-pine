@@ -13,6 +13,12 @@ interface SceneControlsProps {
 }
 
 
+const BTN =
+  'shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium whitespace-nowrap ' +
+  'text-slate-100 bg-slate-900/80 hover:bg-slate-800 border border-slate-700/70 hover:border-slate-500 ' +
+  'focus-visible:outline-2 focus-visible:outline-emerald-400 rounded-lg transition-colors';
+
+
 /** Compact, unobtrusive floating toolbar for seed control, playback, and scene export. */
 export function SceneControls( { seed, isPlaying, onApplySeed, onRandomizeSeed, onTogglePlay, onDownloadPng, onDownloadTxt } : SceneControlsProps ) {
   const [ draftSeed, setDraftSeed ] = useState( seed );
@@ -73,12 +79,7 @@ export function SceneControls( { seed, isPlaying, onApplySeed, onRandomizeSeed, 
             type= 'button'
             onClick= { onRandomizeSeed }
             title= 'Generate new random tree & landscape (Space)'
-            className= {
-              'shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium whitespace-nowrap ' +
-              'text-slate-100 bg-slate-900/80 hover:bg-slate-800 border border-slate-700/70 ' +
-              'hover:border-slate-500 focus-visible:outline-2 focus-visible:outline-emerald-400 rounded-lg ' +
-              'transition-colors'
-            }
+            className= { BTN }
           >
             <RefreshCcw className= 'shrink-0 size-3.5' />
             <span>New Seed</span>
@@ -89,12 +90,7 @@ export function SceneControls( { seed, isPlaying, onApplySeed, onRandomizeSeed, 
             onClick= { onTogglePlay }
             aria-label= { isPlaying ? 'Pause animation' : 'Play animation' }
             title= { isPlaying ? 'Pause animation' : 'Play animation' }
-            className= {
-              'shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium whitespace-nowrap ' +
-              'text-slate-100 bg-slate-900/80 hover:bg-slate-800 border border-slate-700/70 ' +
-              'hover:border-slate-500 focus-visible:outline-2 focus-visible:outline-emerald-400 rounded-lg ' +
-              'transition-colors'
-            }
+            className= { BTN }
           >
             { isPlaying ? <Pause className= 'shrink-0 size-3.5' /> : <Play className= 'shrink-0 size-3.5 text-emerald-400' /> }
             <span className= 'hidden sm:inline'>{ isPlaying ? 'Pause' : 'Play' }</span>
@@ -118,12 +114,7 @@ export function SceneControls( { seed, isPlaying, onApplySeed, onRandomizeSeed, 
             type= 'button'
             onClick= { onDownloadTxt }
             title= 'Download ASCII text file'
-            className= {
-              'shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium whitespace-nowrap ' +
-              'text-slate-100 bg-slate-900/80 hover:bg-slate-800 border border-slate-700/70 ' +
-              'hover:border-slate-500 focus-visible:outline-2 focus-visible:outline-emerald-400 rounded-lg ' +
-              'transition-colors'
-            }
+            className= { BTN }
           >
             TXT
           </button>
