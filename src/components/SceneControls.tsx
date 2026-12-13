@@ -1,4 +1,4 @@
-import { RefreshCcw } from 'lucide-react';
+import { Pause, Play, RefreshCcw } from 'lucide-react';
 import { type SubmitEvent, useEffect, useState } from 'react';
 
 
@@ -74,7 +74,7 @@ export function SceneControls( { seed, isPlaying, onApplySeed, onRandomizeSeed, 
             onClick= { onRandomizeSeed }
             title= 'Generate new random tree & landscape (Space)'
             className= {
-              'shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium whitespace-nowrap ' +
+              'shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium whitespace-nowrap ' +
               'text-slate-100 bg-slate-900/80 hover:bg-slate-800 border border-slate-700/70 ' +
               'hover:border-slate-500 focus-visible:outline-2 focus-visible:outline-emerald-400 rounded-lg ' +
               'transition-colors'
@@ -86,40 +86,18 @@ export function SceneControls( { seed, isPlaying, onApplySeed, onRandomizeSeed, 
 
           <button
             type= 'button'
-            onClick={onTogglePlay}
-            aria-label={isPlaying ? 'Pause animation' : 'Play animation'}
-            title={isPlaying ? 'Pause animation' : 'Play animation'}
-            className= 'inline-flex items-center gap-1.5 rounded-lg border border-slate-700/70 bg-slate-900/80 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-slate-500 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-emerald-400 whitespace-nowrap shrink-0 cursor-pointer'
+            onClick= { onTogglePlay }
+            aria-label= { isPlaying ? 'Pause animation' : 'Play animation' }
+            title= { isPlaying ? 'Pause animation' : 'Play animation' }
+            className= {
+              'shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium whitespace-nowrap ' +
+              'text-slate-100 bg-slate-900/80 hover:bg-slate-800 border border-slate-700/70 ' +
+              'hover:border-slate-500 focus-visible:outline-2 focus-visible:outline-emerald-400 rounded-lg ' +
+              'transition-colors'
+            }
           >
-            {isPlaying ? (
-              <svg
-                className= 'h-3.5 w-3.5'
-                viewBox= '0 0 24 24'
-                fill= 'none'
-                stroke= 'currentColor'
-                strokeWidth= '2'
-                strokeLinecap= 'round'
-                strokeLinejoin= 'round'
-                aria-hidden= 'true'
-              >
-                <rect x= '6" y="4" width="4" height="16' />
-                <rect x= '14" y="4" width="4" height="16' />
-              </svg>
-            ) : (
-              <svg
-                className= 'h-3.5 w-3.5 text-emerald-400'
-                viewBox= '0 0 24 24'
-                fill= 'none'
-                stroke= 'currentColor'
-                strokeWidth= '2'
-                strokeLinecap= 'round'
-                strokeLinejoin= 'round'
-                aria-hidden= 'true'
-              >
-                <polygon points= '6 3 20 12 6 21 6 3' />
-              </svg>
-            )}
-            <span className= 'hidden sm:inline'>{isPlaying ? 'Pause' : 'Play'}</span>
+            { isPlaying ? <Pause className= 'shrink-0 size-3.5' /> : <Play className= 'shrink-0 size-3.5 text-emerald-400' /> }
+            <span className= 'hidden sm:inline'>{ isPlaying ? 'Pause' : 'Play' }</span>
           </button>
 
           <button
