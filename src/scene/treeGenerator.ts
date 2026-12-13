@@ -159,7 +159,7 @@ export function generateTree ( metrics: GridMetrics, prng: Prng ) : TreeGenerati
 
   for ( let i = shuffledInterior.length - 1; i > 0; i-- ) {
     const j = prng.int( 0, i );
-    [shuffledInterior[ i ], shuffledInterior[ j ] ] = [ shuffledInterior[ j ], shuffledInterior[ i ] ];
+    [ shuffledInterior[ i ], shuffledInterior[ j ] ] = [ shuffledInterior[ j ], shuffledInterior[ i ] ];
   }
 
   const targetOrnaments = Math.max( 8, Math.round( interiorCoords.length * 0.048 ) );
