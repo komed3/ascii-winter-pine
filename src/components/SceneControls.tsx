@@ -1,4 +1,4 @@
-import { Pause, Play, RefreshCcw } from 'lucide-react';
+import { Download, Pause, Play, RefreshCcw } from 'lucide-react';
 import { type SubmitEvent, useEffect, useState } from 'react';
 
 
@@ -28,17 +28,17 @@ export function SceneControls( { seed, isPlaying, onApplySeed, onRandomizeSeed, 
 
 
   return (
-    <div className= 'fixed inset-x-0 bottom-3 z-20 flex justify-center px-3 sm:bottom-5'>
+    <div className= 'fixed inset-x-0 bottom-3 z-20 flex justify-center sm:bottom-5'>
       <div
         className= {
-          'flex flex-wrap justify-center items-center gap-2 px-3 py-2 bg-slate-950/75 border ' +
+          'flex flex-wrap justify-center items-center gap-2 px-2 py-2 bg-slate-950/75 border ' +
           'border-slate-700/60 rounded-xl shadow-2xl backdrop-blur-md'
         }
       >
         <form onSubmit= { handleSubmit } className= 'flex items-center gap-2'>
           <label
             htmlFor= 'scene-seed-input'
-            className= 'text-xs font-medium whitespace-nowrap text-slate-400'
+            className= 'mx-2 text-xs font-medium whitespace-nowrap text-slate-400'
           >
             Seed
           </label>
@@ -102,32 +102,28 @@ export function SceneControls( { seed, isPlaying, onApplySeed, onRandomizeSeed, 
 
           <button
             type= 'button'
-            onClick={onDownloadPng}
+            onClick= { onDownloadPng }
             title= 'Download high-resolution PNG image'
-            className= 'inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-500 focus-visible:outline-2 focus-visible:outline-emerald-300 whitespace-nowrap shrink-0 cursor-pointer'
+            className= {
+              'shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold whitespace-nowrap ' +
+              'text-white bg-emerald-600 hover:bg-emerald-500 transition-colors rounded-lg ' +
+              'focus-visible:outline-2 focus-visible:outline-emerald-300'
+            }
           >
-            <svg
-              className= 'h-3.5 w-3.5'
-              viewBox= '0 0 24 24'
-              fill= 'none'
-              stroke= 'currentColor'
-              strokeWidth= '2'
-              strokeLinecap= 'round'
-              strokeLinejoin= 'round'
-              aria-hidden= 'true'
-            >
-              <path d= 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4' />
-              <polyline points= '7 10 12 15 17 10' />
-              <line x1= '12" y1="15" x2="12" y2="3' />
-            </svg>
-            <span>Download PNG</span>
+            <Download className='shrink-0 size-3.5' />
+            <span>Download</span>
           </button>
 
           <button
             type= 'button'
-            onClick={onDownloadTxt}
+            onClick= { onDownloadTxt }
             title= 'Download ASCII text file'
-            className= 'inline-flex items-center rounded-lg border border-slate-700/70 bg-slate-900/80 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-slate-500 hover:bg-slate-800 hover:text-white focus-visible:outline-2 focus-visible:outline-emerald-400 whitespace-nowrap shrink-0 cursor-pointer'
+            className= {
+              'shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium whitespace-nowrap ' +
+              'text-slate-100 bg-slate-900/80 hover:bg-slate-800 border border-slate-700/70 ' +
+              'hover:border-slate-500 focus-visible:outline-2 focus-visible:outline-emerald-400 rounded-lg ' +
+              'transition-colors'
+            }
           >
             TXT
           </button>
